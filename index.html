@@ -1,0 +1,272 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Serif+Display&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#2C3830;color:#1E2B21;font-size:14px;line-height:1.5}
+
+.nav{display:flex;align-items:center;gap:32px;background:#1E2A22;padding:0 28px;height:52px}
+.brand{font-family:'DM Serif Display',serif;font-size:18px;color:#B8C9BB}
+.nav-links{display:flex}
+.nl{font-size:13px;color:#6A8070;padding:0 14px;height:52px;display:flex;align-items:center;cursor:pointer;border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;font-family:'DM Sans',sans-serif}
+.nl:hover{color:#B8C9BB}
+.nl.on{color:#B8C9BB;border-bottom-color:#6A9970;font-weight:500}
+.nav-right{margin-left:auto;font-size:13px;color:#6A8070}
+
+.page{display:none;padding:24px}
+.page.on{display:block}
+
+.dash{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.col{display:flex;flex-direction:column;gap:14px}
+.card{background:#E8EDE5;border-radius:10px;padding:22px 24px}
+
+.eyebrow{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#6A7D6E;margin-bottom:10px}
+.pathway-name{font-family:'DM Serif Display',serif;font-size:30px;color:#1E2B21;margin-bottom:4px}
+.pathway-meta{font-size:13px;color:#6A7D6E;margin-bottom:22px}
+.progress-row{display:flex;align-items:center;gap:14px}
+.progress-track{flex:1;height:4px;background:#D8DFD4;border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:#8B6040;border-radius:2px}
+.progress-pct{font-size:13px;color:#6A7D6E;width:32px;text-align:right}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#E8EDE5;border-radius:10px;padding:16px 18px}
+.stat-n{font-size:24px;font-weight:300;color:#1E2B21}
+.stat-l{font-size:12px;color:#6A7D6E;margin-top:2px}
+
+.res-row{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #D8DFD4}
+.res-row:last-child{border-bottom:none}
+.res-name{flex:1;font-size:13px;color:#1E2B21;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px}
+.res-mini{width:56px;flex-shrink:0}
+.mini-track{height:3px;background:#D8DFD4;border-radius:2px;overflow:hidden;margin-bottom:3px}
+.mini-fill{height:100%;background:#8B6040;border-radius:2px}
+.mini-pct{font-size:10px;color:#6A7D6E;text-align:right}
+.res-type{font-size:11px;color:#6A7D6E;width:48px;text-align:right;flex-shrink:0;margin-left:10px}
+
+.mini-path{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #D8DFD4}
+.mini-path:last-of-type{border-bottom:none}
+.mp-info{flex:1;min-width:0}
+.mp-name{font-size:13px;color:#1E2B21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-sub{font-size:11px;color:#6A7D6E;margin-top:1px}
+.mp-bar{width:44px;flex-shrink:0}
+.mp-track{height:3px;background:#D8DFD4;border-radius:2px;overflow:hidden;margin-bottom:2px}
+.mp-fill{height:100%;background:#3D5C45;border-radius:2px}
+.mp-pct{font-size:10px;color:#6A7D6E;text-align:right}
+
+.emp-row{display:flex;align-items:center;padding:11px 0;border-bottom:1px solid #D8DFD4}
+.emp-row:last-of-type{border-bottom:none}
+.emp-info{flex:1;min-width:0}
+.emp-name{font-size:13px;font-weight:500;color:#1E2B21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emp-field{font-size:11px;color:#6A7D6E;margin-top:1px}
+.emp-rate{font-size:13px;font-weight:500;flex-shrink:0;margin-left:12px}
+
+.rf-row{display:flex;align-items:center;gap:14px;padding:13px 20px;border-bottom:1px solid #D8DFD4}
+.rf-row:last-child{border-bottom:none}
+.rf-dot{width:5px;height:5px;border-radius:50%;background:#3D5C45;flex-shrink:0;visibility:hidden}
+.rf-dot.rec{visibility:visible}
+.rf-body{flex:1;min-width:0}
+.rf-name{font-size:13px;font-weight:500;color:#1E2B21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rf-src{font-size:11px;color:#6A7D6E;margin-top:1px}
+.rf-bar{width:56px;flex-shrink:0}
+.rf-track{height:3px;background:#D8DFD4;border-radius:2px;overflow:hidden;margin-bottom:2px}
+.rf-fill{height:100%;background:#8B6040;border-radius:2px}
+.rf-plbl{font-size:10px;color:#6A7D6E;text-align:right}
+.rf-type{font-size:11px;color:#6A7D6E;width:48px;text-align:right;flex-shrink:0}
+
+.ofl-row{border-bottom:1px solid #D8DFD4}
+.ofl-row:last-child{border-bottom:none}
+.ofl-header{display:flex;align-items:flex-start;gap:16px;padding:16px 20px;cursor:pointer}
+.ofl-header:hover{background:#D8DFD4}
+.ofl-left{flex:1;min-width:0}
+.ofl-name{font-size:13px;font-weight:500;color:#1E2B21}
+.ofl-field{font-size:11px;color:#6A7D6E;margin-top:2px}
+.ofl-tags{display:flex;gap:8px;margin-top:6px}
+.ofl-tag{font-size:11px;color:#6A7D6E}
+.ofl-right{flex-shrink:0;text-align:right}
+.ofl-rate{font-size:15px;font-weight:500}
+.ofl-rate-sub{font-size:10px;color:#6A7D6E;margin-top:1px}
+.ofl-detail{display:none;padding:0 20px 18px}
+.ofl-detail.on{display:block}
+.ofl-note{font-size:13px;color:#6A7D6E;line-height:1.65;margin-bottom:12px}
+.ofl-roles{font-size:12px;color:#6A7D6E;margin-bottom:16px}
+.msg-lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6A7D6E;margin-bottom:6px}
+</style>
+
+<h2 class="sr-only">Chrysalis — educational resources and employment opportunities</h2>
+
+<div class="nav">
+  <div class="brand">Chrysalis</div>
+  <div class="nav-links">
+    <div class="nl on" onclick="show('dash',this)">Dashboard</div>
+    <div class="nl" onclick="show('learn',this)">Learn</div>
+    <div class="nl" onclick="show('opps',this)">Opportunities</div>
+  </div>
+  <div class="nav-right">Marcus T.</div>
+</div>
+
+<div id="dash" class="page on">
+  <div class="dash">
+    <div class="col">
+      <div class="card">
+        <div class="eyebrow">Current pathway</div>
+        <div class="pathway-name">Calculus</div>
+        <div class="pathway-meta">Mathematics &nbsp;·&nbsp; Intermediate &nbsp;·&nbsp; Started March 2025</div>
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill" style="width:38%"></div></div>
+          <div class="progress-pct">38%</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">23h</div><div class="stat-l">Time logged</div></div>
+        <div class="stat"><div class="stat-n">4</div><div class="stat-l">In progress</div></div>
+        <div class="stat"><div class="stat-n">2</div><div class="stat-l">Completed</div></div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">In progress</div>
+        <div class="res-row"><div class="res-name">MIT OCW — Single Variable Calculus</div><div class="res-mini"><div class="mini-track"><div class="mini-fill" style="width:61%"></div></div><div class="mini-pct">61%</div></div><div class="res-type">Course</div></div>
+        <div class="res-row"><div class="res-name">Khan Academy — Calculus 1</div><div class="res-mini"><div class="mini-track"><div class="mini-fill" style="width:80%"></div></div><div class="mini-pct">80%</div></div><div class="res-type">Video</div></div>
+        <div class="res-row"><div class="res-name">OpenStax Calculus Vol. 1</div><div class="res-mini"><div class="mini-track"><div class="mini-fill" style="width:22%"></div></div><div class="mini-pct">22%</div></div><div class="res-type">Textbook</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="eyebrow">Other pathways</div>
+        <div class="mini-path"><div class="mp-info"><div class="mp-name">Technology — Python</div><div class="mp-sub">Foundational · 5h</div></div><div class="mp-bar"><div class="mp-track"><div class="mp-fill" style="width:18%"></div></div><div class="mp-pct">18%</div></div></div>
+        <div class="mini-path"><div class="mp-info"><div class="mp-name">Business — Accounting</div><div class="mp-sub">Foundational · 2h</div></div><div class="mp-bar"><div class="mp-track"><div class="mp-fill" style="width:8%"></div></div><div class="mp-pct">8%</div></div></div>
+        <button onclick="show('learn',null)" style="display:block;width:100%;text-align:left;font-size:13px;color:#6A7D6E;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;padding:12px 0 2px">+ Add pathway</button>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Employers — Calculus</div>
+        <div class="emp-row"><div class="emp-info"><div class="emp-name">Checkr</div><div class="emp-field">Technology</div></div><div class="emp-rate" style="color:#2A5C2A">68%</div></div>
+        <div class="emp-row"><div class="emp-info"><div class="emp-name">Honest Jobs</div><div class="emp-field">Platform</div></div><div class="emp-rate" style="color:#2A5C2A">82%</div></div>
+        <div class="emp-row"><div class="emp-info"><div class="emp-name">Deloitte</div><div class="emp-field">Consulting</div></div><div class="emp-rate" style="color:#6B5020">41%</div></div>
+        <button onclick="show('opps',null)" style="display:block;width:100%;text-align:center;font-size:12px;color:#6A7D6E;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;padding-top:12px;margin-top:4px">View all →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="learn" class="page">
+  <div id="pw-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px"></div>
+  <div id="sub-row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px"></div>
+  <div id="level-row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px"></div>
+  <div id="res-list" style="background:#E8EDE5;border-radius:10px;overflow:hidden"></div>
+</div>
+
+<div id="opps" class="page">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px">
+    <span style="font-size:13px;color:#8AA090">Showing results for</span>
+    <span style="font-size:13px;color:#C5D4C8;font-weight:500">Math — Calculus</span>
+    <button onclick="" style="font-size:12px;color:#7AB88A;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-left:4px">Change</button>
+  </div>
+  <div id="ft-row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px"></div>
+  <div id="opp-list" style="background:#E8EDE5;border-radius:10px;overflow:hidden"></div>
+</div>
+
+<script>
+const PILL_DEFAULT = 'background:#4A6352;color:#D8E8DA;border:none;font-family:DM Sans,sans-serif;font-size:12px;cursor:pointer;';
+const PILL_ON = 'background:#E8EDE5;color:#1E2B21;border:none;font-family:DM Sans,sans-serif;font-size:12px;cursor:pointer;';
+
+const subs={Math:['Algebra','Calculus','Statistics','Linear Algebra','Discrete Math','Number Theory'],Technology:['Python','Web Dev','Data Science','Cybersecurity','AI & ML','Networking'],Business:['Accounting','Entrepreneurship','Marketing','Management','Economics'],Health:['Biology','Anatomy','Nutrition','Public Health','Psychology','Pharmacology'],Trades:['Electrical','Plumbing','Carpentry','HVAC']};
+const resources={Calculus:[{t:'MIT OCW — Single Variable Calculus',src:'mit.edu/ocw',type:'Course',rec:true,pct:61},{t:'Khan Academy — Calculus 1 & 2',src:'khanacademy.org',type:'Video',rec:true,pct:80},{t:"Paul's Online Math Notes",src:'tutorial.math.lamar.edu',type:'Article',rec:false,pct:0},{t:'OpenStax Calculus Vol. 1',src:'openstax.org',type:'Textbook',rec:false,pct:22}],Algebra:[{t:'Khan Academy — Algebra Foundations',src:'khanacademy.org',type:'Video',rec:true,pct:0},{t:'OpenStax Elementary Algebra',src:'openstax.org',type:'Textbook',rec:true,pct:0}],Python:[{t:'CS50P — Introduction to Python',src:'cs50.harvard.edu',type:'Course',rec:true,pct:0},{t:'Automate the Boring Stuff',src:'automatetheboringstuff.com',type:'Textbook',rec:false,pct:0}]};
+const companies=[{n:'Checkr',field:'Technology / HR',hiring:'hi',bb:true,pol:'All records reviewed individually',rate:'68%',roles:'Engineering, Operations, Sales',note:"Checkr's mission centers on fair chance hiring. Among the most consistent practitioners of hiring people with records."},{n:'Honest Jobs',field:'Recruitment platform',hiring:'hi',bb:true,pol:'All records welcome',rate:'82%',roles:'Varies by listed employer',note:'A job board built for people with criminal records. All listed employers have opted into fair chance practices.'},{n:'Deloitte',field:'Finance / Consulting',hiring:'md',bb:true,pol:'Individualized review',rate:'41%',roles:'Data analyst, IT consultant, Accounting',note:'Records evaluated individually. Financial crimes receive closer scrutiny given client requirements.'},{n:'JPMorgan Chase',field:'Finance / Banking',hiring:'lo',bb:false,pol:'Excludes certain conviction types',rate:'29%',roles:'Operations, IT, Customer service',note:'Has expanded fair chance hiring in some divisions. Financial crimes are typically disqualifying for client-facing roles.'}];
+const levels=['Foundational','Intermediate','Undergraduate','Graduate','Research'];
+const filters=['All','Ban the Box','Case-by-case','Fair chance certified'];
+
+function show(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(el){document.querySelectorAll('.nl').forEach(l=>l.classList.remove('on'));el.classList.add('on')}
+}
+
+function makePill(text, on, rounded, onclick){
+  const r = rounded ? '20px' : '8px';
+  const s = on ? PILL_ON : PILL_DEFAULT;
+  return `<button onclick="${onclick}" style="${s}padding:5px 13px;border-radius:${r}">${text}</button>`;
+}
+
+function renderPWGrid(selected){
+  const pws=[['Math','6'],['Technology','8'],['Business','5'],['Health sciences','7'],['Skilled trades','4']];
+  const keys=['Math','Technology','Business','Health','Trades'];
+  document.getElementById('pw-grid').innerHTML=pws.map((p,i)=>{
+    const on=keys[i]===selected;
+    const s=on?PILL_ON:PILL_DEFAULT;
+    return `<button onclick="selPW('${keys[i]}')" style="${s}border-radius:8px;padding:13px 8px;text-align:center;width:100%"><div style="font-size:12px;font-weight:500">${p[0]}</div><div style="font-size:11px;opacity:.6;margin-top:2px">${p[1]} paths</div></button>`;
+  }).join('');
+}
+
+function renderSubRow(name, selected){
+  const s=subs[name]||[];
+  document.getElementById('sub-row').innerHTML=s.map((x,i)=>{
+    const on=x===selected;
+    const st=on?PILL_ON:PILL_DEFAULT;
+    return `<button onclick="selSub('${name}','${x}')" style="${st}padding:5px 13px;border-radius:20px">${x}</button>`;
+  }).join('');
+}
+
+function renderLevelRow(selected){
+  document.getElementById('level-row').innerHTML=levels.map(l=>{
+    const on=l===selected;
+    const st=on?PILL_ON:PILL_DEFAULT;
+    return `<button onclick="selLv('${l}')" style="${st}padding:5px 13px;border-radius:20px">${l}</button>`;
+  }).join('');
+}
+
+function renderFtRow(selected){
+  document.getElementById('ft-row').innerHTML=filters.map(f=>{
+    const on=f===selected;
+    const st=on?PILL_ON:PILL_DEFAULT;
+    return `<button onclick="selFt('${f}')" style="${st}padding:5px 13px;border-radius:20px">${f}</button>`;
+  }).join('');
+}
+
+function renderRes(sub){
+  const list=document.getElementById('res-list');
+  const rs=resources[sub];
+  if(!rs){list.innerHTML=`<div style="padding:28px 20px;text-align:center;color:#6A7D6E;font-size:13px">Resources for this subpathway are being curated.</div>`;return}
+  list.innerHTML=rs.map(r=>`<div class="rf-row">
+    <div class="rf-dot${r.rec?' rec':''}"></div>
+    <div class="rf-body"><div class="rf-name">${r.t}</div><div class="rf-src">${r.src}</div></div>
+    <div class="rf-bar"><div class="rf-track"><div class="rf-fill" style="width:${r.pct}%"></div></div><div class="rf-plbl">${r.pct>0?r.pct+'%':'—'}</div></div>
+    <div class="rf-type">${r.type}</div>
+  </div>`).join('');
+}
+
+function renderOpps(){
+  const rc={hi:'#2A5C2A',md:'#6B5020',lo:'#6B2E2E'};
+  document.getElementById('opp-list').innerHTML=companies.map((c,i)=>`<div class="ofl-row">
+    <div class="ofl-header" onclick="togOpp(${i})">
+      <div class="ofl-left">
+        <div class="ofl-name">${c.n}</div>
+        <div class="ofl-field">${c.field}</div>
+        <div class="ofl-tags">${c.bb?'<span class="ofl-tag">Ban the Box</span>':''}<span class="ofl-tag">${c.pol}</span></div>
+      </div>
+      <div class="ofl-right">
+        <div class="ofl-rate" style="color:${rc[c.hiring]}">${c.rate}</div>
+        <div class="ofl-rate-sub">hire rate</div>
+      </div>
+    </div>
+    <div class="ofl-detail" id="od-${i}">
+      <div class="ofl-note">${c.note}</div>
+      <div class="ofl-roles">Roles: ${c.roles}</div>
+      <div class="msg-lbl">Send a message</div>
+      <textarea style="width:100%;background:#D8DFD4;border:none;border-radius:6px;padding:10px 12px;font-size:13px;font-family:'DM Sans',sans-serif;color:#1E2B21;resize:vertical;min-height:68px;margin-bottom:8px" placeholder="Introduce yourself…" onclick="event.stopPropagation()"></textarea>
+      <button onclick="event.stopPropagation()" style="font-size:12px;padding:7px 16px;border-radius:5px;background:#3D5C45;color:#E8F0E8;border:none;cursor:pointer;font-family:'DM Sans',sans-serif">Send</button>
+    </div>
+  </div>`).join('');
+}
+
+function togOpp(i){document.getElementById('od-'+i).classList.toggle('on')}
+
+let curPW='Math', curSub='Calculus', curLv='Intermediate', curFt='All';
+
+function selPW(name){curPW=name;curSub=subs[name][0];renderPWGrid(name);renderSubRow(name,curSub);renderRes(curSub);}
+function selSub(pw,name){curSub=name;renderSubRow(pw,name);renderRes(name);}
+function selLv(l){curLv=l;renderLevelRow(l);}
+function selFt(f){curFt=f;renderFtRow(f);}
+
+renderPWGrid(curPW);
+renderSubRow(curPW,curSub);
+renderLevelRow(curLv);
+renderFtRow(curFt);
+renderRes(curSub);
+renderOpps();
+</script>
